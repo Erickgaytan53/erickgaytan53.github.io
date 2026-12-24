@@ -295,7 +295,7 @@ nav {
 /* Tech wrapper dentro del hero-content con control de ancho */
 .hero-content .tech-wrapper {
     gap: 1.5rem;
-    animation-duration: 22s;
+    animation-duration: 45s;
 }
 
 .tech-slide {
@@ -665,9 +665,11 @@ footer {
     display: block;
 }
 
-/* Skeleton Loader para carousel images */
+/* Skeleton Loader para carousel images
+   Nota: la slide debe seguir con position: absolute (definido arriba) para que
+   todas se encimen dentro del carrusel; absolute también sirve de referencia
+   para el ::before del skeleton. */
 .carousel-slide {
-    position: relative;
     overflow: hidden;
 }
 
@@ -896,5 +898,148 @@ footer {
     .tech-wrapper {
         gap: 1.5rem;
         animation-duration: 25s;
+    }
+}
+/* ============================================
+   Servidores y Despliegue
+   ============================================ */
+.devops {
+    max-width: 1400px;
+    margin: 6rem auto;
+    padding: 0 2rem;
+}
+
+.devops-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.devops-card {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: all 0.3s;
+}
+
+.devops-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+.devops-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--light-bg);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.devops-icon img {
+    width: 40px;
+    height: 40px;
+}
+
+.devops-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 1rem;
+    color: var(--dark-text);
+}
+
+.devops-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.devops-card li {
+    position: relative;
+    padding-left: 1.4rem;
+    color: var(--gray-text);
+    line-height: 1.6;
+}
+
+.devops-card li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary-color);
+}
+
+.devops-card code {
+    background: var(--light-bg);
+    padding: 0.1rem 0.4rem;
+    border-radius: 5px;
+    font-size: 0.85em;
+    color: var(--dark-text);
+}
+
+.devops-stack {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 2.5rem;
+}
+
+.devops-stack .tech-tag {
+    background: var(--white);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* Proyectos: insignia y enlaces */
+.work-badge {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 0.4rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 10px;
+    background: var(--primary-color);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.work-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.work-links a {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+
+.work-links a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .devops {
+        padding: 0 1rem;
+    }
+
+    .devops-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .devops-card {
+        padding: 2rem 1.5rem;
     }
 }

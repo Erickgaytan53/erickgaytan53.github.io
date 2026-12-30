@@ -290,19 +290,6 @@
                     <li>Registros SPF, DKIM y DMARC para el envío de correo transaccional (Brevo).</li>
                 </ul>
             </div>
-
-            <div class="devops-card">
-                <div class="devops-icon">
-                    <i class="fas fa-rocket"></i>
-                </div>
-                <h3>Flujo de despliegue</h3>
-                <ul>
-                    <li>Código en GitHub; el servidor clona con deploy keys de solo lectura.</li>
-                    <li>Composer en modo producción, migraciones y caché de configuración y rutas.</li>
-                    <li>Variables sensibles solo en <code>.env</code>, nunca en el repositorio.</li>
-                    <li>Webhooks de Stripe y correo por API (Brevo), ya que DigitalOcean bloquea los puertos SMTP.</li>
-                </ul>
-            </div>
         </div>
 
         <div class="devops-stack">
